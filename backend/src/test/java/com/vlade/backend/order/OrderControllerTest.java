@@ -118,6 +118,25 @@ class OrderControllerTest {
 				.andExpect(jsonPath("$.totalElements").value(0));
 	}
 
+	@Test
+	void returnsSingleOrderById() throws Exception {
+		mockMvc.perform(get("/api/orders/{id}", jan3Higher.getId()))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.id").value(jan3Higher.getId()))
+				.andExpect(jsonPath("$.customerName").value("Ana"))
+				.andExpect(jsonPath("$.totalAmount").value(1500.5))
+				.andExpect(jsonPath("$.currency").value("RSD"))
+				.andExpect(jsonPath("$.status").value("PENDING"))
+				.andExpect(jsonPath("$.createdAt").value("2026-01-03T00:00:00Z"));
+	}
+
+	@Test
+	void unknownOrderIdReturnsNotFound() throws Exception {
+		long missingId = jan3Higher.getId() + 1000;
+		mockMvc.perform(get("/api/orders/{id}", missingId))
+				.andExpect(status().isNotFound());
+	}
+
 	private Order save(String customerName, String totalAmount, String currency,
 			OrderStatus status, String createdAt) {
 		Order order = new Order();
