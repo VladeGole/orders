@@ -1,0 +1,27 @@
+# Orders — kontekst projekta
+
+Aplikacija za porudžbine. Razvoj na Windowsu (PowerShell).
+
+## Struktura
+- backend/ — Spring Boot 4, Java 21, Maven wrapper. Pravila: backend/AGENTS.md
+- frontend/ — React + TypeScript + Vite. Poziva backend preko proxy-ja /api.
+- docker-compose.yml — PostgreSQL 17 za lokalni razvoj.
+- docs/plans/ — planovi zadataka (001-..., 002-...).
+
+## Komande
+- Testovi backend-a: u backend/ pokreni `.\mvnw.cmd clean test`. Docker mora da radi (Testcontainers).
+- Lokalna baza: `docker compose up -d` (iz root-a).
+- Backend: u backend/ pokreni `.\mvnw.cmd spring-boot:run`.
+- Frontend: u frontend/ pokreni `npm run dev`.
+
+## Način rada
+- Pre netrivijalnog zadatka navedi pretpostavke koje bi morao da napraviš. Pitaj me za svaku koja menja dizajn, model podataka ili API. Ako je zahtev dvosmislen, pitaj; ne biraj sam najverovatnije tumačenje.
+- Ako se moj zahtev ne slaže sa planom ili postojećim kodom, pitaj me pre nego što odlučiš.
+- Menjaj samo fajlove potrebne za zadatak. Za sve ostalo prvo pitaj.
+- Ako se tokom rada odluka promeni, ažuriraj i plan u docs/plans.
+- Gotovo znači: testovi prolaze sa `.\mvnw.cmd clean test`. Pokaži stvarni izlaz (redove "Tests run" i "BUILD").
+- Ne menjaj postojeće testove da bi prošli. Ako test pada, objasni zašto i pitaj.
+- Ne pravi commit i ne radi push.
+- Ne briši podatke: bez `docker compose down -v`, bez brisanja baze ili volume-a.
+
+Dobro postavljeno pitanje je bolji ishod od samouverene pogrešne implementacije.
