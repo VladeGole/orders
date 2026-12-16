@@ -7,7 +7,7 @@ Backend je Spring Boot 4.2 (Java 21), JPA, Flyway, PostgreSQL. application.prope
 
 Fajlovi
 
-Izmena postojećeg fajla: TestcontainersConfiguration.java — DockerImageName.parse("postgres:17") umesto postgres:latest.
+Izmena postojećeg fajla: TestcontainersConfiguration.java — DockerImageName.parse("postgres:17") umesto postgres:latest, i klasa postaje public (bila je package-private u com.vlade.backend, a OrderControllerTest u com.vlade.backend.order je importuje).
 
 Novo, sve pod d:\dev\orders\backend:
 
@@ -75,7 +75,9 @@ CONSTRAINT orders_total_amount_check CHECK (total_amount >= 0) (nula je dozvolje
 
 
 
-currency CHAR(3) NOT NULL
+currency VARCHAR(3) NOT NULL
+
+CONSTRAINT orders_currency_check CHECK (currency ~ '^[A-Z]{3}$') (tačno tri velika slova; VARCHAR umesto CHAR(3) jer CHAR(n) u Postgresu dopunjuje razmacima, a Hibernate validate ga vidi kao bpchar/CHAR i pada na String polju)
 
 
 
@@ -117,7 +119,7 @@ BigDecimal totalAmount — @Column(name = "total_amount", nullable = false, prec
 
 
 
-String currency — @Column(nullable = false, columnDefinition = "char(3)", length = 3)
+String currency — @Column(nullable = false, length = 3)
 
 
 
@@ -269,7 +271,7 @@ Iznos ne sme biti negativan (CHECK (total_amount >= 0)). Nula jeste dozvoljena. 
 
 
 
-currency je bilo koji CHAR(3), bez šifarnika ISO valuta. Test koristi RSD i EUR. Ako drajver vrati dopunjene razmake, mapiranje se potkresuje tako da JSON bude tačno tri znaka; test to hvata.
+currency je VARCHAR(3) sa CHECK (currency ~ '^[A-Z]{3}$'): tačno tri velika slova, bez šifarnika ISO valuta. Test koristi RSD i EUR. Nema dopunjavanja razmacima, pa ni potkresivanja u mapiranju.
 
 
 
@@ -317,5 +319,5 @@ Migracija ne seje podatke. Prazan GET je prazan items.
 
 
 
-BackendApplication ostaje kakav jeste. Jedina izmena van novog order paketa je slika u TestcontainersConfiguration: postgres:17, ista major verzija kao docker-compose.yml, da testovi ne povuku novi major kad se latest pomeri.
+BackendApplication ostaje kakav jeste. Jedina izmena van novog order paketa je TestcontainersConfiguration: klasa postaje public, a slika postgres:17, ista major verzija kao docker-compose.yml, da testovi ne povuku novi major kad se latest pomeri.
 
