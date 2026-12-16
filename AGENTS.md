@@ -18,7 +18,7 @@ Aplikacija za porudžbine. Razvoj na Windowsu (PowerShell).
 - Pre netrivijalnog zadatka navedi pretpostavke koje bi morao da napraviš. Pitaj me za svaku koja menja dizajn, model podataka ili API. Ako je zahtev dvosmislen, pitaj; ne biraj sam najverovatnije tumačenje.
 - Ako se moj zahtev ne slaže sa planom ili postojećim kodom, pitaj me pre nego što odlučiš.
 - Menjaj samo fajlove potrebne za zadatak. Za sve ostalo prvo pitaj.
-- Ako se tokom rada odluka promeni, ažuriraj i plan u docs/plans.
+-  Ako zadatak ima plan u docs/plans i tokom rada se odluka promeni, ažuriraj taj plan. Mali zadaci bez plana ne traže novi plan.
 - Gotovo znači: testovi prolaze sa `.\mvnw.cmd clean test`. Pokaži stvarni izlaz (redove "Tests run" i "BUILD").
 - Ne menjaj postojeće testove da bi prošli. Ako test pada, objasni zašto i pitaj.
 - Ne pravi commit i ne radi push.
