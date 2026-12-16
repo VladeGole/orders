@@ -23,5 +23,6 @@ Aplikacija za porudžbine. Razvoj na Windowsu (PowerShell).
 - Ne menjaj postojeće testove da bi prošli. Ako test pada, objasni zašto i pitaj.
 - Ne pravi commit i ne radi push.
 - Ne briši podatke: bez `docker compose down -v`, bez brisanja baze ili volume-a.
+- Piši najjednostavniji kod koji rešava zadatak; ja sam junior i moram da razumem sve što ulazi u projekat. Izbegavaj napredne konstrukcije ako postoji jednostavnije rešenje. Kad je nešto napredno neophodno, objasni ga kratkim komentarom u kodu.
 
 Dobro postavljeno pitanje je bolji ishod od samouverene pogrešne implementacije.
