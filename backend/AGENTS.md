@@ -30,3 +30,6 @@ Uzor za nove funkcije: paket com.vlade.backend.order (OrderController, OrderServ
 - Docker image-i sa fiksnom verzijom (postgres:17), nikad latest; ista verzija u testovima i u docker-compose.yml. Razlog: latest se menja sam od sebe.
 - Test sam ubacuje podatke koji mu trebaju; ne zavisi od migracija ni od drugih testova.
 - Testovi nikad ne proveravaju fiksne id vrednosti (1, 2, 3); koristi id koji baza vrati pri čuvanju. Razlog: brojač se ne vraća posle rollback-a.
+
+## Provera
+- Gotovo znači: u backend/ prolazi `.\mvnw.cmd clean test`. Docker mora da radi (Testcontainers).
