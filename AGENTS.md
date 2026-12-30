@@ -19,6 +19,7 @@ Aplikacija za porudžbine. Razvoj na Windowsu (PowerShell).
 - Ako se moj zahtev ne slaže sa planom ili postojećim kodom, pitaj me pre nego što odlučiš.
 - Menjaj samo fajlove potrebne za zadatak. Za sve ostalo prvo pitaj.
 - Ako zadatak ima plan u docs/plans i tokom rada se odluka promeni, ažuriraj taj plan. Mali zadaci bez plana ne traže novi plan.
+- Fajlove menjaj direktno (alatom za izmenu fajlova), ne menjaj nikad fajlove preko skripti (PowerShell, Phyton, sed). Razlog moram da vidim diff pre nego sto odobrim izmenu.
 - Gotovo znači: provera iz AGENTS.md dela projekta na kom radis (backend/ ili frontend/) prolazi. Prikazi stvarni rezultat
 - Ne menjaj postojeće testove da bi prošli. Ako test pada, objasni zašto i pitaj.
 - Ne pravi commit i ne radi push.
