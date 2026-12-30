@@ -7,7 +7,7 @@ Backend već ima `GET /api/orders?page=&size=` (plan 001) koji vraća `OrderPage
 - Učitavanje preko TanStack Query (pravilo iz frontend/AGENTS.md) → dodaje se `@tanstack/react-query`.
 - Nema router-a: `App.tsx` prikazuje stranicu porudžbina; šablon Vite-a se briše.
 - Tabela: Kupac | Iznos | Valuta | Status. Iznos `totalAmount.toFixed(2)` (npr. `1500.50`), status kako stiže (`PENDING`, `COMPLETED`, `CANCELLED`).
-- 20 po strani. Ispod tabele: `Prethodna` · `Strana X od Y` · `Sledeća`. Prethodna onemogućena na prvoj, Sledeća na poslednjoj. `Y = Math.ceil(totalElements / size)`. Strana se čuva samo u `useState` (osvežavanje vraća na stranu 1). API je nula-indeksiran (`page=0`), korisniku se prikazuje od 1.
+- 20 po strani. Ispod tabele: `Prethodna` · `Strana X od Y` · `Sledeća`. Prethodna onemogućena na prvoj, Sledeća na poslednjoj. `Y = Math.ceil(totalElements / size)`. Strana se čuva samo u `useState` (osvežavanje vraća na stranu 1). Ovo čuvanje strane je zamenjeno planom 003 (strana je u adresi). API je nula-indeksiran (`page=0`), korisniku se prikazuje od 1.
 - Naslov "Porudžbine" je vidljiv u svim stanjima (učitavanje, greška, prazno, tabela).
 - `networkMode: 'always'` u `useQuery`: bez mreže TanStack inače pauzira zahtev, pa nema greške i ostaju redovi prethodne strane.
 - Tri stanja: učitavanje ("Učitavanje..."), prazno ("Nema porudžbina."), greška ("Greška pri učitavanju porudžbina." + dugme "Pokušaj ponovo" → `refetch()`).

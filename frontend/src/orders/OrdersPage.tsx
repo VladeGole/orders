@@ -1,16 +1,17 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useEffect } from 'react'
 import { fetchOrders } from './api'
+import { usePageParam } from './usePageParam'
 
 const PAGE_SIZE = 20
 
 function OrdersPage() {
-  // page je nula-indeksiran, kao u API-ju; korisniku prikazujemo page + 1.
-  const [page, setPage] = useState(0)
+  // page broji od 1, kao u adresi i na ekranu. API broji od 0, pa šaljemo page - 1.
+  const { page, goToPage, correctPage } = usePageParam()
 
-  const { data, isPending, isError, refetch, isFetching } = useQuery({
+  const { data, isPending, isError, refetch, isFetching, isPlaceholderData } = useQuery({
     queryKey: ['orders', page, PAGE_SIZE],
-    queryFn: () => fetchOrders(page, PAGE_SIZE),
+    queryFn: () => fetchOrders(page - 1, PAGE_SIZE),
     // Dok se učitava nova strana, i dalje prikazujemo podatke prethodne strane,
     // da tabela ne nestane i ne trepće pri svakom kliku.
     placeholderData: keepPreviousData,
@@ -18,6 +19,17 @@ function OrdersPage() {
     // ostaju redovi prethodne strane. Ovako zahtev padne i vidi se poruka o grešci.
     networkMode: 'always',
   })
+
+  // I kad nema porudžbina postoji strana 1. Dok podaci ne stignu, vrednost se ne koristi.
+  const totalPages = data ? Math.max(1, Math.ceil(data.totalElements / PAGE_SIZE)) : 1
+
+  // Strana iz adrese ne postoji (npr. ?page=999) → prelazimo na poslednju.
+  // Placeholder podaci pripadaju prethodnoj strani, pa po njima ne odlučujemo.
+  useEffect(() => {
+    if (data && !isPlaceholderData && page > totalPages) {
+      correctPage(totalPages)
+    }
+  }, [data, isPlaceholderData, page, totalPages, correctPage])
 
   // Sadržaj ispod naslova zavisi od stanja, a naslov se vidi uvek.
   function renderContent() {
@@ -36,13 +48,17 @@ function OrdersPage() {
       )
     }
 
-    if (data.items.length === 0) {
+    if (data.totalElements === 0) {
       return <p className="status-message">Nema porudžbina.</p>
     }
 
-    const totalPages = Math.ceil(data.totalElements / PAGE_SIZE)
-    const isFirstPage = page === 0
-    const isLastPage = page >= totalPages - 1
+    // Porudžbine postoje, a strana je prazna: upravo prelazimo na poslednju.
+    if (data.items.length === 0) {
+      return <p className="status-message">Učitavanje...</p>
+    }
+
+    const isFirstPage = page === 1
+    const isLastPage = page >= totalPages
 
     return (
       <>
@@ -70,17 +86,17 @@ function OrdersPage() {
         <div className="pagination">
           <button
             type="button"
-            onClick={() => setPage(page - 1)}
+            onClick={() => goToPage(page - 1)}
             disabled={isFirstPage || isFetching}
           >
             Prethodna
           </button>
           <span>
-            Strana {page + 1} od {totalPages}
+            Strana {page} od {totalPages}
           </span>
           <button
             type="button"
-            onClick={() => setPage(page + 1)}
+            onClick={() => goToPage(page + 1)}
             disabled={isLastPage || isFetching}
           >
             Sledeća
